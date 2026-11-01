@@ -4,19 +4,19 @@
 
 **Start here**
 
-- [⌂ Welcome](Home)
-- [🚀 Getting started](Getting-Started)
-- [⬇ Download v0.3.5](https://github.com/ArN-LaB/Spoolscribe-/releases/tag/v0.3.5)
+- [Welcome](Home)
+- [Getting started](Getting-Started)
+- [Download v0.3.5](https://github.com/ArN-LaB/Spoolscribe-/releases/tag/v0.3.5)
 
 **Your hardware & labels**
 
-- [🖨 Printers & readers](Printers-and-Readers)
-- [🏷 Writing RFID tags](Writing-RFID-Tags)
+- [Printers & readers](Printers-and-Readers)
+- [Writing RFID tags](Writing-RFID-Tags)
 - [Snapmaker U1 & paxx12](Snapmaker-U1-and-paxx12)
 
 **Your catalogue**
 
-- [↻ Updates & backups](Updating-the-Database)
-- [? FAQ & troubleshooting](FAQ)
+- [Updates & backups](Updating-the-Database)
+- [FAQ & troubleshooting](FAQ)
 
 [Source code](https://github.com/ArN-LaB/Spoolscribe-) · [Report a bug](https://github.com/ArN-LaB/Spoolscribe-/issues/new/choose)
