@@ -1,38 +1,102 @@
 # Updating the Database
 
-SpoolScribe ships with a bundled database so it works **fully offline**. You can
-optionally refresh it from open data sources — but only with your explicit
-consent.
+The installer contains artwork and code, but **no filament catalogue and no
+Orca profiles**. The first launch opens the source selection; the download
+builds the local database in your user folder. If a source is unavailable, the
+cached data remain usable offline.
 
-## How updates work
+## Sources and consent
 
-- **Offline by default.** A fresh install never contacts the network on its own.
-- **Consent-gated.** The first time you trigger an update, the app shows the
-  exact list of sources and asks Yes/No. Your choice is saved locally.
-- **Disclosed.** The full source list is in `DATA_SOURCES.md` and hard-coded in
-  `core.NETWORK_SOURCES`.
+**Refresh catalogue** (Ctrl+U) opens the **Sources du catalogue** dialog. Each source
+shows the host it contacts and the result of its last run (updated, unchanged,
+unreachable, partial, error). **Refresh now** saves the choice and
+starts a refresh; **Enregistrer seulement** saves it for the next launch; **Voir
+le rapport de la dernière synchronisation** reopens the last report.
+Deselecting a source prevents future requests to it; existing records are kept.
+The first selection records your network consent; **⚙ → Paramètres → Retirer
+l'autorisation réseau** withdraws it. The CLI shares the choices (`--sources`)
+and its `U` command can reconsider consent.
 
-## Triggering an update
+Sources, hosts and licences:
+[DATA_SOURCES.md](https://github.com/ArN-LaB/Spoolscribe-/blob/main/docs/DATA_SOURCES.md),
+[PRIVACY.md](https://github.com/ArN-LaB/Spoolscribe-/blob/main/docs/PRIVACY.md).
 
-- **GUI:** click **"Update database"**. Approve the consent dialog the first time.
-- **CLI:** type `U`. You'll be asked to grant (and optionally auto-update).
+## Cadence
 
-## Sources
+**⚙ → Paramètres → Actualisation au lancement** sets when the app refreshes by
+itself: at every launch, once a day (default), once a week, or manually only.
+An empty database always triggers the first download. **Refresh catalogue** forces a
+refresh regardless of the cadence.
 
-| Source | License |
-|---|---|
-| [SpoolmanDB](https://github.com/Donkie/SpoolmanDB) | MIT |
-| [Open Filament Database](https://github.com/OpenFilamentCollective/open-filament-database) | MIT |
-| [Polymaker-Preset](https://github.com/Polymaker3D/Polymaker-Preset) (official) | MIT |
-| [TheFilamentDB](https://thefilamentdb.issou.best/) | CC-BY 4.0 (attribution required) |
-| [Polymaker Wiki / Wholesale](https://polymaker.com) | factual data (© Polymaker) |
+Open Filament Database, SpoolmanDB and the Bambu profile index are fetched
+conditionally: when the server answers that nothing changed since the last
+download, the step ends immediately. Polymaker runs first, then the community
+catalogues, then the Bambu and SUNLU enrichment.
 
-## Resetting your choice
+## During a refresh
 
-Delete the config file to be asked again:
+A progress bar shows the current source; **Annuler** stops the running worker
+and keeps the database as it was. Closing the window during a refresh asks for
+confirmation and does the same. Only one instance of SpoolScribe runs per data
+folder.
 
-- **Windows:** `%APPDATA%\SpoolScribe\config.json`
-- **macOS:** `~/Library/Application Support/SpoolScribe/config.json`
-- **Linux:** `~/.config/SpoolScribe/config.json`
+When the sources cannot be reached at launch, the status bar says so and nothing
+is rewritten. After a manual refresh, or whenever a source fails, a **report**
+window opens: complete / partial / failed / cancelled, references, ready
+filaments and manufacturers with their change, conserved local or manufacturer
+values, pending identity matches (held aside, never duplicated), the priority
+order, and a table with the result, reference count and message of each source.
+A source that throttles (`429`) is retried after the delay it announces, then
+reported as saturated; a very slow download ends the step as unreachable after
+its time budget (OFD 15 min, Bambu 10 min, SpoolmanDB and Polymaker 5 min). In
+both cases the local data stay as they were — run the refresh again later.
 
-See `PRIVACY.md` for the full transparency statement.
+The bottom status button (« Base : n références · m filaments · état ») opens
+the database details: date of the last attempt, last complete refresh of the
+selected sources, result of each source, conserved values and pending matches.
+
+## What a refresh may and may not change
+
+- Manufacturer values replace community values that you have not edited, and
+  values of unknown origin (a database created by an older build).
+- Your corrections, including a deliberately unknown value, are never replaced.
+- Product lines listed as brands by a source are filed under their manufacturer;
+  a historical reference whose product record was lost is repaired, not dropped.
+- A source that stops publishing a value does not empty the local one; the
+  case is listed as a conserved value.
+- A source that returns less than half of its previous references is refused.
+- Values that contradict themselves are flagged *À vérifier* and blocked at
+  export until you confirm them.
+- Uncertain identities between sources are held aside, never merged.
+
+## Backups and restoration
+
+Every save keeps the previous revision in `polymaker_db.json.bak`; a refresh
+also keeps `polymaker_db.json.pre-update.bak`. The GUI offers restoration of
+`.bak` when the database is unreadable. From source:
+
+```sh
+python -m spoolscribe.convert_profile --restore-db
+python -m spoolscribe.convert_profile --restore-db "/path/to/polymaker_db.json.pre-update.bak"
+```
+
+The replaced file is kept as `polymaker_db.json.before-restore-*`. After a
+restoration, automatic refreshes are suspended for the rest of that session.
+
+## Concurrent edits and locks
+
+Writes use validation, atomic replacement, a writer lock and revision checks.
+If an external editor changed the file meanwhile, the save stops and the
+detected bytes are kept in `polymaker_db.json.concurrent-*`. A lock left by a
+crashed or killed worker is recovered automatically when the operating system
+confirms that its process has stopped, on Windows, macOS and Linux. A live or
+inaccessible process remains protected regardless of the lock age. Close other
+writers before updates or restoration. External editors that ignore the lock
+still require revision checks; the lock alone cannot exclude them.
+
+## Settings file
+
+**⚙ → Enregistrer les réglages… / Charger des réglages…** export and import the
+interface, source, printer/firmware and tag preferences. Imported files never grant
+network consent, and a different source selection invalidates the previous
+authorization until you confirm it in the Sources dialog.
