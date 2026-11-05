@@ -1,26 +1,24 @@
-### SpoolScribe · v0.8.0 · Pre-release
-
-<p><img src="https://raw.githubusercontent.com/ArN-LaB/Spoolscribe-/main/docs/images/spoolscribe-animated.gif" alt="Animated SpoolScribe spool" width="64" height="64"></p>
+### SpoolScribe · v0.8.0
 
 **Start here**
 
-- [Welcome](Home)
-- [Getting started](Getting-Started)
-- [Visual tour: filaments, colours, printers & QR](Visual-Tour)
-- [Colour values from Lab, RGB or files](Measuring-Colours)
-- [Download v0.8.0 · Pre-release](https://github.com/ArN-LaB/Spoolscribe-/releases/tag/v0.8.0)
+- [Help home](Home)
+- [Install and first download](Getting-Started)
+- [Filaments and favourites](Filaments-and-Favourites)
+- [Colour values and ΔE](Measuring-Colours)
+- [Application settings](Settings)
 
-- [Stable v0.3.5](https://github.com/ArN-LaB/Spoolscribe-/releases/tag/v0.3.5)
+**Labels and hardware**
 
-**Your hardware & labels**
+- [Printer and reader setup](Printers-and-Readers)
+- [Prepare and export a label](Writing-RFID-Tags)
+- [Companion and QR](Companion-and-QR)
+- [Snapmaker U1 / paxx12](Snapmaker-U1-and-paxx12)
 
-- [Printers & readers](Printers-and-Readers)
-- [Writing RFID tags](Writing-RFID-Tags)
-- [Snapmaker U1 & paxx12](Snapmaker-U1-and-paxx12)
+**Keep it working**
 
-**Your catalogue**
-
-- [Updates & backups](Updating-the-Database)
-- [FAQ & troubleshooting](FAQ)
-
-[Source code](https://github.com/ArN-LaB/Spoolscribe-) · [Report a bug](https://github.com/ArN-LaB/Spoolscribe-/issues/new/choose)
+- [Updates and backups](Updating-the-Database)
+- [FAQ](FAQ)
+- [All screen examples](Visual-Tour)
+- [Download stable v0.8.0](https://github.com/ArN-LaB/Spoolscribe-/releases/tag/v0.8.0)
+- [Report a problem](https://github.com/ArN-LaB/Spoolscribe-/issues/new/choose)
